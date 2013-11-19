@@ -26,19 +26,19 @@ If you think you've found a bug or a missing feature, [open an issue](https://gi
 
 These pages only document our .NET library. They are __not__ intended to explain how Neo4j works. We're assuming that you understand nodes, relationships, indexing and Cypher queries. If not, you should refer to the [neo4j documentation](http://docs.neo4j.org/) for that information.
 
-# [Getting Connected](connecting) (start here)
-# [Performing Cypher Queries](cypher) (all the principles of our Cypher support that you need to know)
-# [Cypher Examples](cypher-examples) (specific examples)
-# [Influencing Serialization](serialization)
-# [Async Support](async)
-# [Bad Habits](bad-habits) (some we've seen in the wild, that we'd like you not to write)
+1. [Getting Connected](wiki/connecting) (start here)
+2. [Performing Cypher Queries](wiki/cypher) (all the principles of our Cypher support that you need to know)
+3. [Cypher Examples](wiki/cypher-examples) (specific examples)
+4. [Influencing Serialization](wiki/serialization)
+5. [Async Support](wiki/async)
+6. [Bad Habits](wiki/bad-habits) (some we've seen in the wild, that we'd like you not to write)
 
 Legacy documentation:
 
-# [Basic CRUD Operations](crud) (legacy)
-# [Performing Gremlin Queries](gremlin) (legacy)
-# [Working with Relationships](relationships) (legacy)
-# [Working with Indexes](indexes) (legacy)
+1. [Basic CRUD Operations](wiki/crud) (legacy)
+2. [Performing Gremlin Queries](wiki/gremlin) (legacy)
+3. [Working with Relationships](wiki/relationships) (legacy)
+4. [Working with Indexes](wiki/indexes) (legacy)
 
 ## Commercial Support
 
