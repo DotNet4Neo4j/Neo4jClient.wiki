@@ -1,0 +1,19 @@
+digraph {
+  splines=true;
+  edge [color=gray50, fontname=Calibri, fontsize=11]
+  node [shape=record, fontname=Calibri, fontsize=11]
+
+  root [label="Reference Node", color=darkgreen, fontcolor=darkgreen, fontname=Calibri, fontsize=11]
+
+  Jack [label="Jack (Male)"]
+  root -> Jack
+
+  James [label="James (Male)"]
+  root -> James
+
+  Jane [label="Jane (Female)"]
+  root -> Jane
+
+  Janice [label="Janice (Female)"]
+  root -> Janice
+}
