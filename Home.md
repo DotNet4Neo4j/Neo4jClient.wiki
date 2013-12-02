@@ -33,6 +33,10 @@ These pages only document our .NET library. They are __not__ intended to explain
 5. [Async Support](wiki/async)
 6. [Bad Habits](wiki/bad-habits) (some we've seen in the wild, that we'd like you not to write)
 
+Blog posts:
+
+* [Using Neo4j with F# - Cypher 2.0](http://geekswithblogs.net/cskardon/archive/2013/11/27/using-neo4j-with-f-ndash-cypher-2.0.aspx)
+
 Legacy documentation:
 
 1. [Basic CRUD Operations](wiki/crud) (legacy)
