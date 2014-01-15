@@ -42,6 +42,7 @@ Is this C#:
     graphClient.Cypher
         .Match("(user:User)")
         .Return(user => user.As<User>())
+        .Results
 
 ## Get specific user
 
@@ -57,6 +58,7 @@ Is this C#:
         .Match("(user:User)")
         .Where((User user) => user.Id == 1234)
         .Return(user => user.As<User>())
+        .Results
 
 ## Get a user, and the count of their friends
 
@@ -75,6 +77,7 @@ Is this C#:
             User = user.As<User>(),
             NumberOfFriends = friend.Count()
         })
+        .Results
 
 ## Get a user, and all their friends
 
@@ -93,6 +96,7 @@ Is this C#:
             User = user.As<User>(),
             Friends = friend.CollectAs<User>()
         })
+        .Results
 
 ## Create a user
 
@@ -275,6 +279,7 @@ Is this C#:
         .Match("(user:User)")
         .Where((User user) => user.Id == 1234)
         .Return(user => user.Labels())
+        .Results
 
 ## Get all labels for a specific user, and still the user too
 
@@ -293,3 +298,4 @@ Is this C#:
             User = user.As<User>(),
             Labels = user.Labels()
         })
+        .Results
