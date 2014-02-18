@@ -253,14 +253,14 @@ Is this C#:
 
 This Cypher:
 
-    MATCH (user:User)<-[?:r]-()
+    OPTIONAL MATCH (user:User)<-[r]-()
     WHERE user.Id = 123
     DELETE r, user
 
 Is this C#:
 
     graphClient.Cypher
-        .Match("(user:User)<-[?:r]-()")
+        .OptionalMatch("(user:User)<-[r]-()")
         .Where((User user) => user.Id == 123)
         .Delete("r, user")
         .ExecuteWithoutResults();
