@@ -64,14 +64,14 @@ Is this C#:
 
 This Cypher:
 
-    MATCH (user:User)-[?:FRIENDS_WITH]-(friend:User)
+    OPTIONAL MATCH (user:User)-[FRIENDS_WITH]-(friend:User)
     WHERE user.Id = 1234
     RETURN user, count(friend) AS NumberOfFriends
 
 Is this C#:
 
     graphClient.Cypher
-        .Match("(user:User)-[?:FRIENDS_WITH]-(friend:User)")
+        .OptionalMatch("(user:User)-[FRIENDS_WITH]-(friend:User)")
         .Where((User user) => user.Id == 1234)
         .Return((user, friend) => new {
             User = user.As<User>(),
@@ -83,14 +83,14 @@ Is this C#:
 
 This Cypher:
 
-    MATCH (user:User)-[?:FRIENDS_WITH]-(friend:User)
+    OPTIONAL MATCH (user:User)-[FRIENDS_WITH]-(friend:User)
     WHERE user.Id = 1234
     RETURN user, collect(friend) AS NumberOfFriends
 
 Is this C#:
 
     graphClient.Cypher
-        .Match("(user:User)-[?:FRIENDS_WITH]-(friend:User)")
+        .OptionalMatch("(user:User)-[FRIENDS_WITH]-(friend:User)")
         .Where((User user) => user.Id == 1234)
         .Return((user, friend) => new {
             User = user.As<User>(),
