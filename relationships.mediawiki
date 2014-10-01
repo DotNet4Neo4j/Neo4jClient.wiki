@@ -1,0 +1,14 @@
+Stub page.
+
+This page needs to describe:
+* The class you need to create for a simple relationship
+** What interfaces it needs to implement
+** The convention of a public TypeKey constant
+* How to create a new node related to an existing node in one call
+* How IGraphClient.Create guesses the direction of a relationship
+** ... and how to supply this direction explicitly
+* How to relate two existing nodes
+* How to delete a relationship (for this page, just assuming they already have a RelationshipReference)
+
+Here is a sample that provides most of the above:
+
