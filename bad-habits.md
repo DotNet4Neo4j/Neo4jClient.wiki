@@ -33,10 +33,11 @@ This code is pointless:
         .Results
         .Select(n => n.Data)
 
-It gets the node within the `Node<T>` wrapper object, then throws that object away.
+It gets the node within the `Node<T>` wrapper object, then throws that object away by selecting the `Data` property (which is of type `T`).
 
 Skip the wrapper object, and just return the type you need:
 
     graphClient.Cypher
         .Something(...)
         .Return(foo => foo.As<T>())
+        .Results
