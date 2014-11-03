@@ -8,4 +8,4 @@ This means you can write code like this:
     Console.WriteLine(node.Data.Name);
 
 
-That code will drop back to a kernel-level IO completion port while the underlying network request is in progress. (Alebit at some expense of managing such marshalling, so don't just use the async methods blindly.)
+That code will drop back to a kernel-level IO completion port while the underlying network request is in progress. (Albeit at some expense of managing such marshalling, so don't just use the async methods blindly.)
