@@ -16,7 +16,7 @@ You need to instantiate, then connect the client prior to use:
 
 In Powershell that would be:
 
-    C:> $neo = new-object Neo4jClient.GraphClient(new-object Uri("http://localhost:7474/db/data"));
+    C:> $neo = new-object Neo4jClient.GraphClient([Uri] "http://localhost:7474/db/data");
     C:> $neo.Connect()
 
 The `Connect` method sends a request to the root of the REST API to discover where the required
