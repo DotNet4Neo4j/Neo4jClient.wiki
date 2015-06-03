@@ -1,11 +1,8 @@
 ## Getting Connected
-To get connected we first include a reference to the library in our Visual Studio project.  In Powershell, we can load the library like this:
-
-    C:> [System.Reflection.Assembly]::LoadFrom("c:\...\Neo4jClient.dll")
-
-you'll also need to load the dependent libraries by hand (only one, actually) or later calls will issue exceptions:
+To get connected we first include a reference to the library in our Visual Studio project.  In Powershell, we can load the library (and its dependencies) like this:
 
     C:> [System.Reflection.Assembly]::LoadFrom("c:\...\NewtonSoft.Json.dll")
+    C:> [System.Reflection.Assembly]::LoadFrom("c:\...\Neo4jClient.dll")
 
 ### Graph Client Basics
 
@@ -20,6 +17,7 @@ You need to instantiate, then connect the client prior to use:
 In Powershell that would be:
 
     C:> $neo = new-object Neo4jClient.GraphClient(new-object Uri("http://localhost:7474/db/data"));
+    C:> $neo.Connect()
 
 The `Connect` method sends a request to the root of the REST API to discover where the required
 API endpoints are. As such, the `Connect` method needs to be called before anything else is
