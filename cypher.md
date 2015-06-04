@@ -39,8 +39,7 @@ In Powershell this is a bit more complicated but still doable.
     $exp = [System.Linq.Expressions.Expression]
     $IR = [Neo4jClient.Cypher.ICypherResultItem]
     $p = $exp::Parameter($IR, "n") 
-    $pt = @((new-object Book).GetType())
-    $fn = $exp::Call($p, $IR.GetMethod("As").MakeGenericMethod($pt))
+    $fn = $exp::Call($p, $IR.GetMethod("As").MakeGenericMethod(@([Book])))
     $ret = $exp::Lambda([Func[Neo4jClient.Cypher.ICypherResultItem, Book]], $fn, $p
     $neo.Cypher.Match("(n:Book)").Return($ret)
 
