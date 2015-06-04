@@ -17,6 +17,10 @@ Assuming a `Book` class:
         public int Pages { get; set; }
     }
 
+In Powershell,
+
+    C:> Add-Type -TypeDefinition "public class Book { ... }"
+
 A Cypher query can be started from the `Cypher` property of `IGraphClient`:
 
     var query = client
@@ -29,6 +33,20 @@ A Cypher query can be started from the `Cypher` property of `IGraphClient`:
     var longBooks = query.Results;
 
 After you've called `.Cypher`, everything else is pretty much a one-to-one match with Cypher itself. `Start` will write a `START` clause, `Match` will write a `MATCH` clause, etc.
+
+In Powershell this is a bit more complicated but still doable.
+
+    $exp = [System.Linq.Expressions.Expression]
+    $IR = [Neo4jClient.Cypher.ICypherResultItem]
+    $p = $exp::Parameter($IR, "n") 
+    $pt = @((new-object Book).GetType())
+    $fn = $exp::Call($p, $IR.GetMethod("As").MakeGenericMethod($pt))
+    $ret = $exp::Lambda([Func[Neo4jClient.Cypher.ICypherResultItem, Book]], $fn, $p
+    $neo.Cypher.Match("(n:Book)").Return($ret)
+
+...which is the equivalent of:
+
+    match (n:Book) return n
 
 #### Multiple Start Bits
 
