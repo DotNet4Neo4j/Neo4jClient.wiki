@@ -48,6 +48,8 @@ In Powershell this is a bit more complicated but still doable.
 
     match (n:Book) return n
 
+For other approaches, please see the SO article: http://stackoverflow.com/questions/30314696/return-overload-fails
+
 #### Multiple Start Bits
 
 To add multiple parts to your `START` clause, just keep supplying more 'bits':
