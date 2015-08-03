@@ -137,7 +137,7 @@ And is this C#:
     var newUser = new User { Id = 456, Name = "Jim" };
     graphClient.Cypher
         .Merge("(user:User { Id: {id} })")
-        .OnCreate("user")
+        .OnCreate()
         .Set("user = {newUser}")
         .WithParams(new {
             id = newUser.Id,
