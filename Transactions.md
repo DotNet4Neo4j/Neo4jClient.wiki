@@ -1,4 +1,4 @@
-The current pre-release (1.1.0-Tx#) contains a Transactions implementation. 
+Released in version: **1.1.0.1**
 
 **Important Note for Async Users**
 
