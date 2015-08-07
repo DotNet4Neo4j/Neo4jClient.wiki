@@ -1,8 +1,8 @@
 Released in version: **1.1.0.1**
 
-**Important Note for Async Users**
-
-To use Transactions with async, you need to be compiling agains .NET 4.5.1 or higher, this is because the `TransactionScope` only started supporting async with 4.5.1
+>**Important Note for Async Users**
+>
+>To use Transactions with async, you need to be compiling agains .NET 4.5.1 or higher, this is because the `TransactionScope` only started supporting async with 4.5.1
 
 ## Basic Rules
 
