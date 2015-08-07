@@ -50,3 +50,8 @@ We support the standard URI syntax for basic authentication credentials:
     var client = new GraphClient(new Uri("http://user:pass@localhost:7474/db/data"));
 
 This is useful for connecting to hosted instances on places like Heroku.
+
+*New from 1.1.0.0+* we support passing in the user/pass via the constructor:
+
+    var client = new GraphClient(new Uri("http://localhost:7474/db/data"), "user", "pass");
+
