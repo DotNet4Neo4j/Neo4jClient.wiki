@@ -50,4 +50,4 @@ The library is predominantly written by consultants from [Readify](http://readif
 
 ## CI Build
 
-The CI build is publically viewable on [Tatham's TeamCity server](http://teamcity.tath.am/project.html?projectId=project11&guest=1).
+The CI build is run via [My-Get](https://www.myget.org/) and is currently: [![neo4jclient-tx MyGet Build Status](https://www.myget.org/BuildSource/Badge/neo4jclient-tx?identifier=57c22856-7609-4211-a432-a1ecdf6f1497)](https://www.myget.org/)
