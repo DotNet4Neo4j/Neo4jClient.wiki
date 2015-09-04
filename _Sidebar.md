@@ -16,9 +16,7 @@
 * [[Cypher Examples|cypher-examples]]
 
 
-**Legacy**
-
-_**Don't** use for new code_
+**Legacy** (_Don't use for new code_)
 
 * [[Gremlin|gremlin]]
 * [[CRUD|crud]]
