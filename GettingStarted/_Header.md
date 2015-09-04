@@ -1,1 +1,0 @@
-_All the [[Getting Started|With]] pages are based on you having Neo4j running on your machine, or at a location you have access to._
