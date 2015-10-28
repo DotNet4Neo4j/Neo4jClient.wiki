@@ -43,7 +43,7 @@ If you get an error (in the form of an `Exception`) from the `Connect` method, t
 
 ## Your first query
 
-_All the queries are based around the [Cypher](docs.neo4j.org/chunked/stable/cypher-query-lang.html) language, and it is heartily recommended that you get comfortable with Cypher via the Neo4j documentation._
+_All the queries are based around the [Cypher](http://docs.neo4j.org/chunked/stable/cypher-query-lang.html) language, and it is heartily recommended that you get comfortable with Cypher via the Neo4j documentation._
 
 We'll use the 'Movies' demo application, so go to your server (http://localhost:7474) and type `:play movies` into the `$` text box. Then click on the code and run it to insert the data.
 
@@ -51,7 +51,7 @@ Once the database is set up we can start to code against it.
 
 Create a new C# console application and add this class to it:
 
-   public class Movie
+    public class Movie
     {
         [JsonProperty(PropertyName = "title")]
         public string Title { get; set; }
@@ -71,7 +71,7 @@ The `JsonProperty` attributes are there to allow `Json.NET` to translate between
     	/*etc*/
     }
 
-But the various C# style guides and helpers [StyleCop](http://stylecop.codeplex.com/)/[Resharper](www.jetbrains.com/resharper/index.html) etc will tell you that's not on. 
+But the various C# style guides and helpers [StyleCop](http://stylecop.codeplex.com/)/[Resharper](http://www.jetbrains.com/resharper/index.html) etc will tell you that's not on. 
 
 Now we have our class, let's get write out query:
 
