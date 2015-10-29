@@ -2,15 +2,13 @@ Hi!
 
 I'm trying to create a generic repository. For some reason, having a parameter in the Match() clause does not seems to work. Anyone know what the problem might be? My code looks like this (I'm a C#/.net Developer):
 
-     private IEnumerable<T> GetNodCollectionByLabel<T>(string nodLabel)
+        private IEnumerable<T> GetNodCollectionByLabel<T>(string nodLabel)
         {
             IEnumerable<T> entityList = new List<T>();
 
-            var currentNodLabel = nodLabel;
-
             entityList = _graphClient.Cypher
-                .Match("(entity:{entitytLabel})")
-                .WithParam("entitytLabel", currentNodLabel)
+                .Match("(entity:{nodLabel})")
+                .WithParam("nodLabel", nodLabel)
                 .Return(entity => entity.As<T>())
                 .Results;
 
