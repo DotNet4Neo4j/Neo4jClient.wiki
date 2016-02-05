@@ -10,14 +10,15 @@ Use `Neo4jClient` as you would normally, to execute in a transaction, wrap your 
 
 ### Committing a transaction
 
-Use the `Complete()` method on the `TransactionScope` to commit the transaction. The below code will create two nodes in the database.
+Use the `Commit()` method on the `ITransaction` to commit the transaction. The below code will create two nodes in the database.
 
 ```c#
-using(var scope = new TransactionScope())
+var txClient = (ITransactionalGraphClient) client;
+using(var tx = txClient.BeginTransaction())
 {
     client.Cypher.Create("(n:Tx {Value:'Test'})").ExecuteWithoutResults();
     client.Cypher.Create("(n:Tx {Value:'Test2'})").ExecuteWithoutResults();
-    scope.Complete();
+    tx.Commit();
 }
 ```
 
