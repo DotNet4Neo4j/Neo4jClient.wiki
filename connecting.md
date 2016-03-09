@@ -43,6 +43,41 @@ As an example, if you were using Autofac, you could register the graph client li
         })
         .SingleInstance();
 
+*New from 1.1.0.29+* You can use single neo server configuration object and use graph client per request instead of singleton. This may be beneficial for hi-transaction environments where concurrent transaction exception may occur on the  server when using single graph client instance.
+
+**USE CASE**
+
+Composition root (autofac example):
+
+    public void Register()
+    {
+        containerBuilder
+            .Register<NeoServerConfiguration>(context => NeoServerConfiguration.GetConfiguration(uri, user, pwd))
+            .SingleInstance();
+
+        containerBuilder
+            .RegisterType<GraphClientFactory>()
+            .As<IGraphClientFactory>()
+            .SingleInstance();
+    }
+
+
+Service level:
+
+    public class NeoServiceClass
+    {
+        private readonly IGraphClientFactory factory;
+        ...
+        public async Task ExecuteQueryAsync()
+        {
+            using (var client = factory.Create())
+            {
+                // query body
+                await client.Cypher.Query.ExecuteWithoutResultsAsync();
+            }
+        }
+    }
+
 ### Passing Credentials
 
 We support the standard URI syntax for basic authentication credentials:
