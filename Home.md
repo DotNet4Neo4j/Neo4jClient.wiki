@@ -48,6 +48,19 @@ Legacy documentation:
 
 The library is predominantly written by consultants from [Readify](http://readify.net). This is done in the course of supporting some of our commercial customers who use Neo4j, then as a general open source project on a best-effort basis. If you'd like something more guaranteed, or related Neo4j and .NET consulting services, [get in touch](mailto:info@readify.net).
 
+## Related Projects
+Other projects of interest, but not maintained nor supported by this project are 
+
+#### [Neo4jClient.Extension](https://github.com/simonpinn/Neo4jClient.Extension)
+Merge, match and create nodes or relationships using domain objects directly.
+
+#### [Trinity](https://github.com/neutmute/trinity)
+Provides repository pattern classes for Neo4jClient including an AppSettings repository 
+
+#### [graph-story-client](https://github.com/neutmute/graph-story-client)
+A .NET client for API's exposed by the Neo4j host [GraphStory.com](http://www.GraphStory.com)
+
+
 ## CI Build
 
 The CI build is run via [My-Get](https://www.myget.org/) and is currently: [![neo4jclient-tx MyGet Build Status](https://www.myget.org/BuildSource/Badge/neo4jclient-tx?identifier=57c22856-7609-4211-a432-a1ecdf6f1497)](https://www.myget.org/)
