@@ -299,3 +299,27 @@ Is this C#:
             Labels = user.Labels()
         })
         .Results
+
+## Get a user, count their friends then add this number to the user and return. 
+
+Note: This is an example of using Neo4j 3.0 Stored Procedures. There are other ways of adding a property to an object, this is just an example of CALL and YIELD, using [apoc Neo4j Stored Procedures](https://github.com/neo4j-contrib/neo4j-apoc-procedures)
+
+This Cypher:
+
+    MATCH (user:User)
+    WHERE user.Id = 1234
+    WITH user, size((user)-[:IS_FRIENDS_WITH]->(:Friend)) as numberOfFriends
+    CALL apoc.map.setKey(user, 'numberOfFriends', numberOfFriends) YIELD value AS userWithFriends
+    RETURN userWithFriends
+
+Is this C#:
+
+    graphClient.Cypher
+        .Match("(user:User)")
+        .Where((User user) => user.Id == 1234)
+        .With("user, size((user)-[:IS_FRIENDS_WITH]->(:Friend)) as numberOfFriends")
+        .Call("apoc.map.setKey(user, 'numberOfFriends', numberOfFriends)").Yield("value AS userWithFriends")
+        .Return(userWithFriends => new {
+            User = userWithFriends.As<User>()
+        })
+        .Results
