@@ -12,21 +12,20 @@ This page needs to describe:
 
 Here is a sample that provides most of the above:
 
-
-
-    using Neo4jClient;
-    using Newtonsoft.Json;
-    using System;
-
-    namespace Neo4jClientTest
-    {
+```C#
+using Neo4jClient;
+using Newtonsoft.Json;
+using System;
+    
+namespace Neo4jClientTest
+{
     class Program
     {
         static void Main(string[] args)
         {
             var client = new GraphClient(new Uri("http://localhost:7474/db/data"));
             client.Connect();
-
+            
             var book = new Book { Tag = "philosophers-stone", 
                                   BookNumber = 1, 
                                   Description = "and the Philosophers Stone", };
@@ -45,11 +44,9 @@ Here is a sample that provides most of the above:
 
             var chapter2ref = client.Create(chapter2);
 
-
             // Adding relationships later
             var relationshipRef = client.CreateRelationship(chapter2ref, new ChapterBelongsTo(bookRef));
             client.DeleteRelationship(relationshipRef);
-           
         }
     }
 
@@ -70,7 +67,6 @@ Here is a sample that provides most of the above:
         public int ChapterNumber { get; set; }
     }
 
-
     //This is how to create a relationship (remember that relationships can have properties too)
     public class ChapterBelongsTo : Relationship, 
         IRelationshipAllowingSourceNode<Chapter>, 
@@ -87,4 +83,5 @@ Here is a sample that provides most of the above:
             get { return TypeKey; }
         }
     }
-    }
+}
+```
