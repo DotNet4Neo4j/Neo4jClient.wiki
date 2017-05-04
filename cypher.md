@@ -3,7 +3,7 @@
 Cypher support in Neo4jClient is relatively mature, but still undergoing active development to make it even better.
 
 The intention of the Cypher support in Neo4jClient is to provide a nice syntax for constructing queries. You still need to know and understand Cypher. If you're not already familiar with Cypher, you should probably start by reading
-[the documentation for it](http://docs.neo4j.org/chunked/milestone/cypher-query-lang.html).
+[the documentation for it](http://neo4j.com/docs/developer-manual/current/cypher/).
 
 This page only describes the specific things you should know about in the context of the Neo4jClient driver. We recommend reading the whole page; we've tried to keep it short.
 
