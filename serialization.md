@@ -1,8 +1,8 @@
 ## Influencing Serialization
 
 The supplied object instance will be serialized to JSON using the
-[JSON.NET library](http://json.codeplex.com/). If you want to influence this process, you can do so
-using [their attributes](http://james.newtonking.com/projects/json/help/):
+[JSON.NET library](https://github.com/JamesNK/Newtonsoft.Json). If you want to influence this process, you can do so
+using [their attributes](http://www.newtonsoft.com/json/help/html/SerializationAttributes.htm):
 
     public class MyNode
     {
