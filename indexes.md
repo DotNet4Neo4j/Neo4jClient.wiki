@@ -1,6 +1,6 @@
-Manual indexing via the REST API is now called [Legacy Indexing](http://docs.neo4j.org/chunked/2.0.0-M06/indexing.html) by Neo4j itself.
+Manual indexing via the REST API is now called [Legacy Indexing](https://neo4j.com/docs/rest-docs/current/#rest-api-indexes) by Neo4j itself.
 
-You should stop using it, and migrate to [indexes defined in schema instead](http://docs.neo4j.org/chunked/2.0.0-M06/graphdb-neo4j-schema.html).
+You should stop using it, and migrate to [indexes defined in schema instead](http://neo4j.com/docs/developer-manual/current/cypher/schema/index/).
 
 The following code still works with Neo4jClient, using the REST API under the covers, but is actively discouraged:
 
