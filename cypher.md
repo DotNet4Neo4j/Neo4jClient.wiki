@@ -28,7 +28,7 @@ A Cypher query can be started from the `Cypher` property of `IGraphClient`:
         .Start(new { root = client.RootNode })
         .Match("root-[:HAS_BOOK]->book")
         .Where((Book bk) => bk.Pages > 5)
-        .Return(book => book.As<Book>());
+        .Return<Book>("book");
     
     var longBooks = query.Results;
 
@@ -48,6 +48,36 @@ In Powershell this is a bit more complicated but still doable.
     match (n:Book) return n
 
 For other approaches, please see the SO article: http://stackoverflow.com/questions/30314696/return-overload-fails
+
+#### Returns
+
+Neo4jclient exposes several flexible ways to return data. Assuming the same `Book` class as above, consider the Cypher statement:
+
+    RETURN book
+
+The simplest implementation of this return statement contains just a type and a Cypher identifier:
+
+    .Return<Book>("book");
+
+The results from neo4j are deserialized into an `IEnumerable<>` of the specified type. Results are accessed via the `Results` property of your Cypher query:
+
+    var query = client
+        .Match(...)
+        .Return(...);
+
+    var matches = query.Results;
+
+More complicated return statements are built using lambda expressions. When using lambda expressions, the name of the lambda variable is passed through to the Cypher query, so your variable name must match your Cypher identifier. The following call yields identical results to the simple return shown above:
+
+    .Return(book => book.As<Book>());
+
+If you need to return data that is not defined by a Cypher identifier, you can write your own return statement text using the `Return` static class. (`Return` is part of the `Neo4jClient.Cypher` namespace, so include `using Neo4jClient.Cypher;` to access `Return`). Once again, this return statement yields identical Cypher text to those above:
+
+    .Return(() => Return.As<Book>("book"));
+
+A more reasonable use for this functionality is returning a property:
+
+    .Return(() => Return.As<long>("book.Pages"));
 
 #### Multiple Start Bits
 
