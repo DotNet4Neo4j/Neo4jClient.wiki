@@ -151,7 +151,7 @@ This Cypher:
 
     MATCH (invitee:User)
     WHERE invitee.Id = 123
-    CREATE invitee-[:INVITED]->(invited:User {newUser})
+    CREATE (invitee)-[:INVITED]->(invited:User {newUser})
 
 Is this C#:
 
@@ -159,7 +159,7 @@ Is this C#:
     graphClient.Cypher
         .Match("(invitee:User)")
         .Where((User invitee) => invitee.Id == 123)
-        .Create("invitee-[:INVITED]->(invited:User {newUser})")
+        .Create("(invitee)-[:INVITED]->(invited:User {newUser})")
         .WithParam("newUser", newUser)
         .ExecuteWithoutResults();
 
