@@ -15,7 +15,7 @@ You need to instantiate, then connect the client prior to use:
 
 ```C#
 //HTTP
-var graphClient = new GraphClient("http://localhost:7474", "username", "password");
+var graphClient = new GraphClient("http://localhost:7474/db/data", "username", "password");
 await graphClient.ConnectAsync();
 
 //Bolt
