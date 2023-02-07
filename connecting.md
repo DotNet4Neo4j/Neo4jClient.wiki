@@ -1,51 +1,63 @@
 ## Getting Connected
-To get connected we first include a reference to the library in our Visual Studio project.  In Powershell, we can load the library (and its dependencies) like this:
-```powershell
-    C:> [System.Reflection.Assembly]::LoadFrom("c:\...\NewtonSoft.Json.dll")
-    C:> [System.Reflection.Assembly]::LoadFrom("c:\...\Neo4jClient.dll")
-```
-### Graph Client Basics
 
-They key class you need to know about is `GraphClient`. This is the entry point for all further
-operations. For testability purposes, it implements `IGraphClient`.
+You first need to include a reference to the `Neo4jClient` nuget package. This will add all the required dependencies to the project.
+
+## Graph Client Basics
+
+There are two classes which connect to Neo4j, the choice between them comes down to how you want to connect to your server  (or indeed how you _can_).
+
+* `GraphClient` - provides an `HTTP` based connection
+* `BoltGraphClient` - provides a `Bolt` based connection
+
+This is the entry point for all further operations. For testability they both implement the `IGraphClient` interface. This also means you can swap between the two clients without changing the rest of your codebase.
 
 You need to instantiate, then connect the client prior to use:
+
 ```C#
-    var client = new GraphClient(new Uri("http://localhost:7474/db/data"));
-    client.Connect();
+//HTTP
+var graphClient = new GraphClient("http://localhost:7474", "username", "password");
+await graphClient.ConnectAsync();
+
+//Bolt
+var boltGraphClient = new BoltGraphClient("neo4j://localhost:7687", "username", "password");
+await boltGraphClient.ConnectAsync();
 ```
-In Powershell that would be:
-```powershell
-    C:> $neo = new-object Neo4jClient.GraphClient([Uri] "http://localhost:7474/db/data");
-    C:> $neo.Connect()
-```
-The `Connect` method sends a request to the root of the REST API to discover where the required
-API endpoints are. As such, the `Connect` method needs to be called before anything else is
+
+The `ConnectAsync` method sends a request to the root of the REST/Bolt API to discover where the required
+API endpoints are. As such, the `ConnectAsync` method **needs** to be called before anything else is
 called on the client.
 
-(Development note: `Connect` was implemented as a separate method because
+(Development note: `ConnectAsync` was implemented as a separate method because
 [constructors shouldn't throw exceptions](http://herbsutter.com/2008/07/25/constructor-exceptions-in-c-c-and-java/).)
 
 ### Threading and Lifestyles
 
-`GraphClient` is thread safe. You should only have one instance of it for each database that you
-want to talk to (typically, one). This avoids excess calls to the `Connect()` method which
-requires a roundtrip to the neo4j server.
+`GraphClient` and `BoltGraphClient` are thread safe. You should only have one instance of either for each database that you
+want to talk to (typically, one). This avoids excess calls to the `ConnectAsync()` method which
+requires a roundtrip to the Neo4j server.
 
 As an example, if you were using Autofac, you could register the graph client like so:
 ```C#
     containerBuilder
         .Register<IGraphClient>(context =>
         {
-            var graphClient = new GraphClient(new Uri("http://localhost:7474/db/data"));
+            var graphClient = new GraphClient("http://localhost:7474/db/data", "username", "password");
             graphClient.Connect();
             return graphClient;
         })
         .SingleInstance();
 ```
-*New from 1.1.0.29+* You can use single neo server configuration object and use graph client per request instead of singleton. This may be beneficial for hi-transaction environments where concurrent transaction exception may occur on the  server when using single graph client instance.
 
-#### Use case
+---
+
+## HTTP Client (`GraphClient`) Specific
+
+This only applies to the `GraphClient` class.
+
+You can use a single `NeoServerConfiguration` object to create a `GraphClient` per request instead of using a Singleton. 
+This may be beneficial for hi-transaction environments where a `ConcurrentTransactionException` may occur on the server when using a single `GraphClient` instance.
+
+#### `NeoServerConfiguration` Example
 
 Composition root (autofac example):
 ```C#
@@ -77,16 +89,4 @@ Service level:
             }
         }
     }
-```
-### Passing Credentials
-
-We support the standard URI syntax for basic authentication credentials:
-```C#
-    var client = new GraphClient(new Uri("http://user:pass@localhost:7474/db/data"));
-```
-This is useful for connecting to hosted instances on places like Heroku.
-
-*New from 1.1.0.0+* we support passing in the user/pass via the constructor:
-```C#
-    var client = new GraphClient(new Uri("http://localhost:7474/db/data"), "user", "pass");
 ```
