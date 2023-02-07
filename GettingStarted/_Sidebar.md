@@ -1,7 +1,6 @@
 **Getting Started**
 
 * [[C#|GettingStartedWithCSharp]]
-* [[PowerShell|GettingStartedWithPowerShell]]
 
 ---
 
