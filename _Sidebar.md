@@ -14,10 +14,3 @@
 
 * [[Cypher|cypher]]
 * [[Cypher Examples|cypher-examples]]
-
-
-**Legacy** (_Don't use for new code_)
-
-* [[Gremlin|gremlin]]
-* [[CRUD|crud]]
-* [[Indexes|indexes]]

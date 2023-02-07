@@ -1,1 +1,0 @@
-match (a:Student) with keys(a) as k unwind k as x return distinct x
