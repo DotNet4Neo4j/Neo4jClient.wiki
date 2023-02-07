@@ -10,6 +10,12 @@ This code is **very** unsafe:
 .Where(string.Format("x.EmailAddress = '{0}'", email))
 ```
 
+or
+
+```C#
+.Where($"x.EmailAddress = '{email}'")
+```
+
 It's open to Cypher-injection risks and encoding problems.
 
 It's also very slow because it forces the query plan to be recompiled on every request, because the query text varies for each request.
@@ -17,7 +23,7 @@ It's also very slow because it forces the query plan to be recompiled on every r
 Use a named parameter instead:
 
 ```C#
-.Where("x.EmailAddress = {email}")
+.Where("x.EmailAddress = $email")
 .WithParams(new { email })
 ```
 

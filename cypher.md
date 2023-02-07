@@ -373,7 +373,7 @@ If something in the fluent query builder is blocking you from executing the quer
 
 **The direct access methods are considered internal and may be removed or renamed at any time.**
 
-***You should not do this until you have exhausted all other options, which includes [raising an issue](https://github.com/Readify/Neo4jClient/issues) so that we can remove the impediment.***
+***You should not do this until you have exhausted all other options, which includes [raising an issue](https://github.com/DotNet4Neo4j/Neo4jClient/issues) so that we can remove the impediment.***
 
 This mechanism is **highly discouraged** unless you have a legitimate reason to require it. To discourage use, it's hidden behind an explicit interface implementation and sliced off from `IGraphClient`. That's how much we want to hide it.
 
