@@ -7,7 +7,6 @@
 * [[Async|async]]
 * [[Transactions|Transactions]]
 * [[Serialization|Serialization]]
-* [[Concepts|Concepts]]
 * [[Bad Habits|bad-habits]]
 
 **Querying**
