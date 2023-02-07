@@ -12,22 +12,22 @@ This page only describes the specific things you should know about in the contex
 Assuming a `Book` class:
 
 ```C#
-    public class Book
-    {
-        public string Title { get; set; }
-        public int Pages { get; set; }
-    }
+public class Book
+{
+    public string Title { get; set; }
+    public int Pages { get; set; }
+}
 ```
 
 A Cypher query can be started from the `Cypher` property of `IGraphClient`:
 
 ```C#
-    var query = client.Cypher
-        .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
-        .Where((Book bk) => bk.Pages > 5)
-        .Return<Book>("book");
-    
-    var longBooks = query.Results;
+var query = client.Cypher
+    .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
+    .Where((Book bk) => bk.Pages > 5)
+    .Return<Book>("book");
+
+var longBooks = query.Results;
 ```
 
 After you've called `.Cypher`, everything else is pretty much a one-to-one match with Cypher itself. `Match` will write a `MATCH` clause, etc.
@@ -39,41 +39,41 @@ For other approaches, please see the SO article: http://stackoverflow.com/questi
 Neo4jclient exposes several flexible ways to return data. Assuming the same `Book` class as above, consider the Cypher statement:
 
 ```Cypher
-    RETURN book
+RETURN book
 ```
 
 The simplest implementation of this return statement contains just a type and a Cypher identifier:
 
 ```C#
-    .Return<Book>("book");
+.Return<Book>("book");
 ```
 
 The results from neo4j are deserialized into an `IEnumerable<>` of the specified type. Results are accessed via the `Results` property of your Cypher query:
 
 ```C#
-    var query = client
-        .Match(...)
-        .Return(...);
+var query = client
+    .Match(...)
+    .Return(...);
 
-    var matches = query.Results;
+var matches = query.Results;
 ```
 
 More complicated return statements are built using lambda expressions. When using lambda expressions, the name of the lambda variable is passed through to the Cypher query, so your variable name must match your Cypher identifier. The following call yields identical results to the simple return shown above:
 
 ```C#
-    .Return(book => book.As<Book>());
+.Return(book => book.As<Book>());
 ```
 
 If you need to return data that is not defined by a Cypher identifier, you can write your own return statement text using the `Return` static class. (`Return` is part of the `Neo4jClient.Cypher` namespace, so include `using Neo4jClient.Cypher;` to access `Return`). Once again, this return statement yields identical Cypher text to those above:
 
 ```C#
-    .Return(() => Return.As<Book>("book"));
+.Return(() => Return.As<Book>("book"));
 ```
 
 A more reasonable use for this functionality is returning a property:
 
 ```C#
-    .Return(() => Return.As<long>("book.Pages"));
+.Return(() => Return.As<long>("book.Pages"));
 ```
 
 #### Without Anonymous Types
@@ -85,13 +85,13 @@ Some languages, like F#, don't support anonymous types. In these cases, you can 
 Some of our methods take lambda expressions, like:
 
 ```C#
-    .Where((Book bk) => bk.Pages > 5)
+.Where((Book bk) => bk.Pages > 5)
 ```
 
 In these scenarios, the argument names in the lambda are important because we flow them through to the resulting Cypher:
 
 ```Cypher
-    WHERE bk.Pages > 5
+WHERE bk.Pages > 5
 ```
 
 ### Returning Projections
@@ -99,13 +99,13 @@ In these scenarios, the argument names in the lambda are important because we fl
 In the example so far, we've only been returning one identity from the query:
 
 ```C#
-    .Return(book => book.As<Book>())
+.Return(book => book.As<Book>())
 ```
 
 That results in this piece of Cypher text:
 
 ```Cypher
-    RETURN book
+RETURN book
 ```
 
 And gets deserialized into `IEnumerable<Book>`.
@@ -113,12 +113,12 @@ And gets deserialized into `IEnumerable<Book>`.
 Let's extend this to return the publisher for each book:
 
 ```C#
-    var query = client.Cypher
-        .Match("(book:Book)-[:PUBLISHED_BY]->(publisher:Publisher)")
-        .Return((book, publisher) => new {
-            Book = book.As<Book>(),
-            Publisher = publisher.As<Publisher>(),
-        });
+var query = client.Cypher
+    .Match("(book:Book)-[:PUBLISHED_BY]->(publisher:Publisher)")
+    .Return((book, publisher) => new {
+        Book = book.As<Book>(),
+        Publisher = publisher.As<Publisher>(),
+    });
 ```
 
 We've extended the `Match` call and changed the `Return` call to use a lambda expression that creates an anonymous type.
@@ -126,7 +126,7 @@ We've extended the `Match` call and changed the `Return` call to use a lambda ex
 That results in this piece of Cypher text:
 
 ```Cypher
-    RETURN book AS Book, publisher AS Publisher
+RETURN book AS Book, publisher AS Publisher
 ```
 
 As described in the previous section, the identities `book` and `publisher` came from the names of the arguments we used for the lambda expression.
@@ -134,10 +134,10 @@ As described in the previous section, the identities `book` and `publisher` came
 We can now work with the results like so:
 
 ```C#
-    foreach (var result in query.Results)
-    {
-        Console.WriteLine(result.Book.Title + " is published by " + result.Publisher.Name);
-    }
+foreach (var result in query.Results)
+{
+    Console.WriteLine(result.Book.Title + " is published by " + result.Publisher.Name);
+}
 ```
 
 ### Using Functions in `Return` Clauses
@@ -147,31 +147,31 @@ Let's continue to extend our book example, this time by returning the authors fo
 These functions are available on the `ICypherResultItem` instance supplied as an argument to the lambda:
 
 ````C#
-    var query = client.Cypher
-        .Match(
-            "(book:Book)-[:PUBLISHED_BY]->(publisher:Publisher)",
-            "(book)-[:WRITTEN_BY]->(author:Author)")
-        .Return((book, publisher, author) => new {
-            Book = book.As<Book>(),
-            Publisher = publisher.As<Publisher>(),
-            Authors = author.CollectAs<Author>()
-        });
+var query = client.Cypher
+    .Match(
+        "(book:Book)-[:PUBLISHED_BY]->(publisher:Publisher)",
+        "(book)-[:WRITTEN_BY]->(author:Author)")
+    .Return((book, publisher, author) => new {
+        Book = book.As<Book>(),
+        Publisher = publisher.As<Publisher>(),
+        Authors = author.CollectAs<Author>()
+    });
 ```
 
 That will result in a Cypher `RETURN` clause of:
 
 ```Cypher
-    RETURN book as Book, publisher AS Publisher, collect(author) as Authors
+RETURN book as Book, publisher AS Publisher, collect(author) as Authors
 ```
 
 The `Authors` property on the result type will be an `IEnumerable<Author>`:
 
 ```C#
-    foreach (var result in query.Results)
-    {
-        Console.WriteLine(result.Book.Title + " is published by " + result.Publisher.Name);
-        Console.WriteLine("It has " + result.Authors.Count() + " authors");
-    }
+foreach (var result in query.Results)
+{
+    Console.WriteLine(result.Book.Title + " is published by " + result.Publisher.Name);
+    Console.WriteLine("It has " + result.Authors.Count() + " authors");
+}
 ```
 
 #### All Results
@@ -179,15 +179,15 @@ The `Authors` property on the result type will be an `IEnumerable<Author>`:
 For functions that apply to all nodes in the set, use the special `All` class:
 
 ```C#
-    var query = client.Cypher
-        .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
-        .Return(() => All.Count());
+var query = client.Cypher
+    .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
+    .Return(() => All.Count());
 ```
 
 That will result in a Cypher `RETURN` clause of:
 
 ```Cypher
-    RETURN count(*)
+RETURN count(*)
 ```
 
 #### Wrapping Functions
@@ -195,13 +195,13 @@ That will result in a Cypher `RETURN` clause of:
 To wrap functions, you can chain them:
 
 ```C#
-    .Return(books => new { BestBook = books.Head().CollectAs<Book>() });
+.Return(books => new { BestBook = books.Head().CollectAs<Book>() });
 ```
 
 That will result in a Cypher `RETURN` clause of:
 
 ```Cypher
-    RETURN head(collect(books)) AS BestBook
+RETURN head(collect(books)) AS BestBook
 ```
 
 ### Using Custom Text in Return Clauses
@@ -209,30 +209,30 @@ That will result in a Cypher `RETURN` clause of:
 It's not practical (or that useful) for us to try and model every last Cypher concept in C#. For the cases that we don't handle, you can always supply custom Cypher text:
 
 ```C#
-    .Return(() => new {
-        YearsOfAuthorAgePerPage = Return.As<int>("round(avg(author.Age) / book.Pages)")
-    })
+.Return(() => new {
+    YearsOfAuthorAgePerPage = Return.As<int>("round(avg(author.Age) / book.Pages)")
+})
 ```
 
 That will result in a Cypher `RETURN` clause of:
 
 ```Cypher
-    RETURN round(avg(author.Age) / book.Pages) AS YearsOfAuthorAgePerPage
+RETURN round(avg(author.Age) / book.Pages) AS YearsOfAuthorAgePerPage
 ```
 
 You can combine this with your other return statements too:
 
 ```C#
-    .Return((book, author) => new {
-        Book = book.As<Book>(),
-        YearsOfAuthorAgePerPage = Return.As<int>("round(avg(author.Age) / book.Pages)")
-    })
+.Return((book, author) => new {
+    Book = book.As<Book>(),
+    YearsOfAuthorAgePerPage = Return.As<int>("round(avg(author.Age) / book.Pages)")
+})
 ```
 
 That will result in a Cypher `RETURN` clause of:
 
 ```Cypher
-    RETURN book as Book, round(avg(author.Age) / book.Pages) as YearsOfAuthorAgePerPage
+RETURN book as Book, round(avg(author.Age) / book.Pages) as YearsOfAuthorAgePerPage
 ```
 
 ### Lazy Enumerables
@@ -242,20 +242,20 @@ The query is only sent across the wire when you actually enumerate `Results`, or
 For example, this won't execute anything:
 
 ```C#
-    var query = client.Cypher
-        .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
-        .Where((Book bk) => bk.Pages > 5)
-        .Delete("bk");
+var query = client.Cypher
+    .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
+    .Where((Book bk) => bk.Pages > 5)
+    .Delete("bk");
 ```
 
 You need to explicitly execute it:
 
 ```C#
-    var query = client.Cypher
-        .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
-        .Where((Book bk) => bk.Pages > 5)
-        .Delete("bk")
-        .ExecuteWithoutResults();
+var query = client.Cypher
+    .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
+    .Where((Book bk) => bk.Pages > 5)
+    .Delete("bk")
+    .ExecuteWithoutResults();
 ```
 
 This because even though you've added a `DELETE` clause, you might still want to add a `RETURN` clause yet. We have no way of knowing.
@@ -267,14 +267,14 @@ Every time you enumerate `Results` or call `ExecuteWithoutResults`, we execute t
 This code will hit Neo4j twice, because `Results` is enumerated twice, even though it only calls the property once:
 
 ```C#
-    var books = client.Cypher
-        .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
-        .Where((Book bk) => bk.Pages > 5)
-        .Return(book => book.As<Book>())
-        .Results;
-    
-    foreach (var book in books) { Console.WriteLine("A"); }
-    foreach (var book in books) { Console.WriteLine("B"); }
+var books = client.Cypher
+    .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
+    .Where((Book bk) => bk.Pages > 5)
+    .Return(book => book.As<Book>())
+    .Results;
+
+foreach (var book in books) { Console.WriteLine("A"); }
+foreach (var book in books) { Console.WriteLine("B"); }
 ```
 
 If you don't want that to happen, store `.Results.ToList()` in a variable instead and use that.
@@ -284,11 +284,11 @@ If you don't want that to happen, store `.Results.ToList()` in a variable instea
 Each of the objects constructed by the fluent query are immutable. This design contract allows you to conduct base queries, then effectively fork them.
 
 ```C#
-    var allBooks = client.Cypher
-        .Match("(:Shop)-[:HAS_BOOK]->(book:Book)");
-    
-    var longBooks = allBooks
-        .Where((Book bk) => bk.Pages > 5);
+var allBooks = client.Cypher
+    .Match("(:Shop)-[:HAS_BOOK]->(book:Book)");
+
+var longBooks = allBooks
+    .Where((Book bk) => bk.Pages > 5);
 ```
 
 You can continue to build these queries independently until you execute them.
@@ -308,8 +308,8 @@ Then, use your parameter in Cypher text: `Clause("…{SomeParam}…")`.
 For example:
 
 ```C#
-    .Clause("…{SomeParam}…")
-    .WithParam("SomeParam", 456)
+.Clause("…{SomeParam}…")
+.WithParam("SomeParam", 456)
 ```
 
 #### Automatic Parameters
@@ -319,22 +319,22 @@ Wherever possible, we also leverage Cypher parameters automatically.
 This means that a fluent query like this:
 
 ```C#
-    var booksQuery = client.Cypher
-        .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
-        .Where((Book bk) => bk.Pages > 5)
-        .Return(book => book.As<Book>());
+var booksQuery = client.Cypher
+    .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
+    .Where((Book bk) => bk.Pages > 5)
+    .Return(book => book.As<Book>());
 ```
 
 Results in a JSON payload like this:
 
 ```JSON
-    {
-        "query": "MATCH (:Shop)-[:HAS_BOOK]->(book:Book) WHERE bk.Pages > {p1} RETURN book",
-        "parameters": {
-            "p0": 0,
-            "p1": 5
-        }
+{
+    "query": "MATCH (:Shop)-[:HAS_BOOK]->(book:Book) WHERE bk.Pages > {p1} RETURN book",
+    "parameters": {
+        "p0": 0,
+        "p1": 5
     }
+}
 ```
 
 That is, we've extracted the components of the query which are not compiled into the resulting Cypher query plan and pushed them into the parameters dictionary.
@@ -348,17 +348,17 @@ The only place you'll notice is if you try to debug the raw query text. There ar
 If you construct a fluent query:
 
 ```C#
-    var booksQuery = client.Cypher
-        .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
-        .Where((Book bk) => bk.Pages > 5)
-        .Return(book => book.As<Book>());
+var booksQuery = client.Cypher
+    .Match("(:Shop)-[:HAS_BOOK]->(book:Book)")
+    .Where((Book bk) => bk.Pages > 5)
+    .Return(book => book.As<Book>());
 ```
 
 You can then access the query text and parameters:
 
 ```C#
-    booksQuery.Query.QueryText
-    booksQuery.Query.QueryParameters
+booksQuery.Query.QueryText
+booksQuery.Query.QueryParameters
 ```
 
 Because the query text will use parameter references, it will look like `WHERE bk.Pages > $p0` and you won't be able to copy-paste it straight into a Neo4j console.
@@ -379,10 +379,12 @@ This mechanism is **highly discouraged** unless you have a legitimate reason to 
 
 Here are the magic methods though:
 
-    ((IRawGraphClient)client).ExecuteCypher(query)
-    
-    ((IRawGraphClient)client).ExecuteGetCypherResults(query)
-    
-    ((IRawGraphClient)client).ExecuteGetCypherResultsAsync(query)
+```C#
+((IRawGraphClient)client).ExecuteCypher(query)
+
+((IRawGraphClient)client).ExecuteGetCypherResults(query)
+
+((IRawGraphClient)client).ExecuteGetCypherResultsAsync(query)
+```
 
 Please don't shoot yourself in the foot.
