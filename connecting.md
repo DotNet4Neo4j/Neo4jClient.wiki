@@ -30,7 +30,7 @@ called on the client.
 (Development note: `ConnectAsync` was implemented as a separate method because
 [constructors shouldn't throw exceptions](http://herbsutter.com/2008/07/25/constructor-exceptions-in-c-c-and-java/).)
 
-### Threading and Lifestyles
+### Threading and Lifecycles
 
 `GraphClient` and `BoltGraphClient` are thread safe. You should only have one instance of either for each database that you
 want to talk to (typically, one). This avoids excess calls to the `ConnectAsync()` method which
@@ -42,7 +42,22 @@ As an example, if you were using Autofac, you could register the graph client li
         .Register<IGraphClient>(context =>
         {
             var graphClient = new GraphClient("http://localhost:7474/db/data", "username", "password");
-            graphClient.Connect();
+            var connectTask = graphClient.ConnectAsync();
+            connectTask.Wait();
+            return graphClient;
+        })
+        .SingleInstance();
+```
+
+The `BoltGraphClient` should be used in the same way:
+
+```C#
+    containerBuilder
+        .Register<IGraphClient>(context =>
+        {
+            var graphClient = new BoltGraphClient("neo4j://localhost:7687", "username", "password");
+            var connectTask = graphClient.ConnectAsync();
+            connectTask.Wait();
             return graphClient;
         })
         .SingleInstance();
