@@ -146,7 +146,7 @@ Let's continue to extend our book example, this time by returning the authors fo
 
 These functions are available on the `ICypherResultItem` instance supplied as an argument to the lambda:
 
-````C#
+```C#
 var query = client.Cypher
     .Match(
         "(book:Book)-[:PUBLISHED_BY]->(publisher:Publisher)",
