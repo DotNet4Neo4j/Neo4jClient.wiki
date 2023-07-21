@@ -1,9 +1,13 @@
 I am creating a new node using C#, I used the following code.
 
   await _boltGraphClient.Cypher.Merge("(memory:Memory { Id: {id} })")
+
                                          .OnCreate()
+
                                          .Set("memory = {newMemory}")
+
                                          .WithParams(new
+
                                          {
                                              id = newMemory.Id,
                                              newMemory
