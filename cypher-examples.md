@@ -389,3 +389,20 @@ await graphClient.Cypher
     })
     .ResultsAsync
 ```
+
+## Get the entire path from a user to it's relationships of distance n=1 and return as JSON.
+
+This Cypher:
+
+```Cypher
+MATCH path = (user:User)-[r]->(n)
+RETURN path
+```
+
+Is this C#:
+
+```C#
+var json = await graphClient.Cypher
+    .Match("path = (user:User)-[r]->(n)")
+    .Return<string>("path").ResultsAsync;
+```
