@@ -151,7 +151,7 @@ SET user.Name = 'Jim'
 Should use parameters:
 
 ```Cypher
-CREATE (user:User { Id: $id })
+MERGE (user:User { Id: $id })
 ON CREATE user
 SET user = $newUser
 ```
