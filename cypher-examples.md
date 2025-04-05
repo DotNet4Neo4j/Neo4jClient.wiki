@@ -131,7 +131,7 @@ And is this C#:
 ```C#
 var newUser = new User { Id = 456, Name = "Jim" };
 await graphClient.Cypher
-    .Create("(user:User {newUser})")
+    .Create("(user:User $newUser)")
     .WithParam("newUser", newUser)
     .ExecuteWithoutResultsAsync();
 ```
@@ -161,9 +161,9 @@ And is this C#:
 ```C#
 var newUser = new User { Id = 456, Name = "Jim" };
 await graphClient.Cypher
-    .Merge("(user:User { Id: {id} })")
+    .Merge("(user:User { Id: $id })")
     .OnCreate()
-    .Set("user = {newUser}")
+    .Set("user = $newUser")
     .WithParams(new {
         id = newUser.Id,
         newUser
@@ -188,7 +188,7 @@ var newUser = new User { Id = 456, Name = "Jim" };
 await graphClient.Cypher
     .Match("(invitee:User)")
     .Where((User invitee) => invitee.Id == 123)
-    .Create("(invitee)-[:INVITED]->(invited:User {newUser})")
+    .Create("(invitee)-[:INVITED]->(invited:User $newUser)")
     .WithParam("newUser", newUser)
     .ExecuteWithoutResultsAsync();
 ```
@@ -251,7 +251,7 @@ Is this C#:
 await graphClient.Cypher
     .Match("(user:User)")
     .Where((User user) => user.Id == 123)
-    .Set("user.Age = {age}")
+    .Set("user.Age = $age")
     .WithParam("age", 25)
     .ExecuteWithoutResultsAsync();
 ```
@@ -274,7 +274,7 @@ Is this C#:
 await graphClient.Cypher
     .Match("(user:User)")
     .Where((User user) => user.Id == 123)
-    .Set("user = {person}")
+    .Set("user = $person")
     .WithParam("person", new User { Id = 123, Age = 25, Email = "user@domain.com" })
     .ExecuteWithoutResultsAsync();
 ```
